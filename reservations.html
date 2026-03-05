@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réservation - Nonvi Voyage Plus</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary: #FF6B00;
+            --secondary: #003366;
+            --accent: #FFD700;
+            --light: #F8F9FA;
+            --dark: #212529;
+            --white: #FFFFFF;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        /* Header Styles */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            padding: 15px 0;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 50px;
+            border-radius: 9999px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .nav-links a.active {
+            color: var(--primary);
+        }
+        
+        .btn-compte {
+            background: var(--primary);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 30px;
+        }
+        
+        /* Hero Section */
+        .booking-hero {
+            background: linear-gradient(rgba(0, 51, 102, 0.8), rgba(0, 51, 102, 0.8)), 
+                        url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 40vh;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding-top: 80px;
+        }
+        
+        .booking-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        /* Booking Form */
+        .booking-container {
+            display: flex;
+            justify-content: center;
+            margin: -50px auto 50px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .booking-card {
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(05, 08, 02, 0.85);
+            width: 100%;
+            max-width: 600px;
+            padding: 30px;
+            background:rgba(01, 1, 0, 0.1);
+        }
+        
+        .booking-card h2 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .form-group input, 
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .btn-submit {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 15px;
+            width: 100%;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .btn-submit:hover {
+            background: var(--secondary);
+        }
+        
+        /* Footer Styles */
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 60px 0 20px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-col h4 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+        }
+        
+        .footer-logo {
+            height: 50px;
+            margin-bottom: 20px;
+            border-radius: 9999px;
+            width: 50px;
+        }
+        
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-col ul li i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .booking-hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="IMG_0325.JPG" alt="NONVI-VOYAGE PLUS">
+            </a>
+            <h2>NONVI-VOYAGE PLUS</h2>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="destinations.html">Destinations</a></li>
+                <li><a href="reservations.html" class="active">Réservations</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html" class="btn-compte">Connexion</a></li>
+            </ul>
+        </div>
+    </nav>
+    <br>
+    <br>
+    <br>
+            <center><h1 style="font-weight: bold; text-decoration: underline;">Page de réservation</h1></center>
+            <br>
+            <br>
+            <br>
+    <!-- Booking Form -->
+    <div class="container booking-container">
+        <div class="booking-card">
+            <h2>Formulaire de réservation</h2>
+            
+            <form action="paiement.html">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Destination</label>
+                        <select required>
+                            <option value="">Choisissez une destination</option>
+                            <option>Hounsa</option>
+                            <option>Welcome Ouando</option>
+                            <option>Cinquantenaire</option>
+                            <option>Cotonou</option>
+                            <option>Saint Michel</option>
+                            <option>Ciné concorde</option>
+                            <option>Dantokpa</option>
+                            <option>Le Bellier</option>
+                            <option>Marche Ahuangbo</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Date de voyage</label>
+                        <input type="date" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Heure de départ</label>
+                        <select required>
+                        <option value="">Choisissez une heure</option>
+                        <option value="">06h:00m</option>
+                        <option value="">06h:15m</option>
+                        <option value="">06h:30m</option>
+                        <option value="">06h:45m</option>
+                        <option value="">07h:00m</option>
+                        <option value="">07h:15m</option>
+                        <option value="">07h:30m</option>
+                        <option value="">07:45m</option>
+                        <option value="">08h:00m</option>
+                        <option value="">08h:15m</option>
+                        <option value="">08h:30m</option>
+                        <option value="">08h:45m</option>
+                        <option value="">09h:00m</option>
+                        <option value="">09h:15m</option>
+                        <option value="">09h:30m</option>
+                        <option value="">09h:45m</option>
+                        <option value="">10h:00m</option>
+                        <option value="">10h:15m</option>
+                        <option value="">10h:30m</option>
+                        <option value="">10h:45m</option>
+                        <option value="">11h:00m</option>
+                        <option value="">11h:15m</option>
+                        <option value="">11:30m</option>
+                        <option value="">11h:45m</option>
+                        <option value="">12h:00m</option>
+                        <option value="">12:15m</option>
+                        <option value="">12h:30m</option>
+                        <option value="">12h:45m</option>
+                        <option value="">13h:00m</option>
+                        <option value="">13h:15m</option>
+                        <option value="">13h:30m</option>
+                        <option value="">14h:45m</option>
+                        <option value="">15h:00m</option>
+                        <option value="">15h:15m</option>
+                        <option value="">15h:30m</option>
+                        <option value="">15h:45m</option>
+                        <option value="">16h:00m</option>
+                        <option value="">16h:15m</option>
+                        <option value="">16h:30m</option>
+                        <option value="">16h:45m</option>
+                        <option value="">17h:00m</option>
+                        <option value="">17h:15m</option>
+                        <option value="">17h:30m</option>
+                        <option value="">17h:45m</option>
+                        <option value="">18h:00m</option>
+                        <option value="">18h:15m</option>
+                        <option value="">18h:30m</option>
+                        <option value="">18h:45m</option>
+                        <option value="">19h:00m</option>
+                        <option value="">19h:15m</option>
+                        <option value="">19h:30m</option>
+                        <option value="">19h:45m</option>
+                        <option value="">20h:00m</option>
+                        <option value="">20h:15m</option>
+                        <option value="">20h:30m</option>
+                        <option value="">20h:45m</option>
+                        <option value="">21h:00m</option>
+                        <option value="">21h:15m</option>
+                        <option value="">21h:30m</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Nombre de places</label>
+                        <input type="number" min="1" max="10" value="1" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Nom complet</label>
+                    <input type="text" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Téléphone</label>
+                        <input type="tel" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" required>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-ticket-alt"></i> Confirmer la réservation
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="login.admin.html"><img src="./IMG_0325.JPG" alt="Nonvi Voyage Plus" class="footer-logo"></a>
+                    <p>Votre partenaire de voyage fiable depuis 2021. Nous nous engageons à vous offrir le meilleur service possible.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="destinations.html">Destinations</a></li>
+                        <li><a href="reservations.html">Réservations</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Rue de Cotonou, Porto-Novo</li>
+                        <li><i class="fas fa-phone"></i> +229 01 51 40 25</li>
+                        <li><i class="fas fa-envelope"></i> nonvivoyagesplus@gmail.com</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Réseaux sociaux</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Vous êtes sur la plateforme de Nonvi Voyage Plus</p>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
